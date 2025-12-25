@@ -13,7 +13,7 @@ OpenAIAgentFactory agentFactory = new OpenAIAgentFactory("<api-key>");
 
 ```
 
-## Advanced and Provider Specific options
+## Advanced/Provider Specific options
 In more advanced cases, you might need additional options for the connection, such as timeouts, endpoints, in which case you make a provider-specific `Connection` object:
 
 ```cs
