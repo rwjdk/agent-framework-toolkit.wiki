@@ -9,10 +9,10 @@ OpenAIAgentFactory agentFactory = new OpenAIAgentFactory("<api-key>");
 ```
 
 > [!CAUTION]
-> Remember to always store secrets like `api-key` in UserSecrets, Environment Variables, Key Vaults or similar; NEVER directly in the code!
+> Remember to always store secrets like `api-key` in UserSecrets, Environment Variables, Key Vaults, or similar; NEVER directly in the code!
 
 ## Advanced and Provider Specific Settings
-In more advanced cases however, you might need additional settings for the connection, such as timeouts, endpoints, in which case you make a provider-specific `Connection` object:
+In more advanced cases, however, you might need additional settings for the connection, such as timeouts, endpoints, in which case you make a provider-specific `Connection` object:
 
 ```cs
 //Sample: Creating an OpenAI Connection
@@ -28,11 +28,14 @@ OpenAIAgentFactory agentFactory = new OpenAIAgentFactory(connection);
 ```
 
 ## Options on connections
-| Property| Decription | Supported Providers |
+| Property| Decription & Notes | Supported Providers |
 |---|---|---|
-| `NetworkTimeout` | Timeout Settings (if your LLM Calls takes longer that default HTTP Timeout) | All but `Google` |
-| `AccessToken` | GitHub's alternative to `api-key` | `GitHub` |
-- 
-- Role Based Acccess Control is needed [Azure-based Connections only]
-- An alternative Endpoint to the default needs to be set [OpenAI-Based Providers]
-- The OpenAI ResponsesAPI needs to be used by default [OpenAI-Based Providers only]
+| `ApiKey` | The API-Key to authenticate against the LLM <br/>- `GitHub`'s api-key is called `AccessToken`<br/> - `AzureOpenAI` offer an RBAC alternative | All | 
+| `NetworkTimeout` | Timeout Settings (if your LLM Calls take longer than the default HTTP Timeout) | All but `Google` |
+| `DefaultClientType` | Control if Agents created should use `ChatClient` or `Responses API` protocol if not specified specifically by the Agent <br/>- Default is `ChatClient` | `AzureOpenAI`, `OpenAI`, `OpenRouter`, `XAI`| 
+| `Endpoint` | Control the Endpoint the LLM Talk to <br/>- Mandatory for `AzureOpenAI`; for the rest, this is optional<br/>- Can be used in `OpenAI` to implement 3rd party OpenAI providers | `AzureOpenAI`, `OpenAI`, `OpenRouter`, `XAI`| 
+| `AdditionalOpenAIClientOptions` | Option to set additional OpenAIClientOptions <br>- Used for not out of the box scenarios for this toolkit | `OpenAI`, `OpenRouter`, `XAI` | 
+| `Credentials` (TokenCredentials) | Azure Role Based Access Control <br/> - Use Standard Azure RBAC like example `AzureCliCredential` | `AzureOpenAI` | 
+| `AdditionalAzureOpenAIClientOptions` | Option to set additional AzureOpenAIClientOptions <br>- Used for not out of the box scenarios for this toolkit | `AzureOpenAI` | 
+| `AdditionalAzureAIInferenceClientOptions` | Option to set additional AzureAIInferenceClientOptions <br/>- Used for not out of the box scenarios for this toolkit | `GitHub` | 
+| `Adapter` (IPlatformAdapter) | Option to set additional Google specific connection details AzureAIInferenceClientOptions | `Google` | 
