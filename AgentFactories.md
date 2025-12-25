@@ -40,7 +40,7 @@ builder.Services.AddOpenAIAgentFactory(new OpenAIConnection
 Each AgentFactory has 2 `CreateAgent` method overloads: one with simplified options, and one with more advanced options
 
 ```cs
-//Create your simplified Agent (Support 'model', 'instructions', 'name' and 'tools')
+//Create your simplified Agent (Support 'model', 'instructions', 'name', and 'tools')
 OpenAIAgent agent = agentFactory.CreateAgent(model: "gpt-5", instructions: "You are a nice AI");
 
 //Create your more advanced Agent with access to all options
@@ -57,7 +57,7 @@ OpenAIAgent agent = agentFactory.CreateAgent(new AgentOptions
 
 #### Mandatory Options
 
-In all AgentFactorries `Model` is mandatory; in `AnthropicAgentFactory`, the property `MaxOutputTokens` is also mandatory to set, while it is optional for the rest.
+In all AgentFactories, `Model` is mandatory; in `AnthropicAgentFactory`, the property `MaxOutputTokens` is also mandatory to set, while it is optional for the rest.
 
 | Property | Notes
 |---|---|
@@ -66,12 +66,12 @@ In all AgentFactorries `Model` is mandatory; in `AnthropicAgentFactory`, the pro
 
 #### Common Options
 
-Most Agents needs `Instructions` and `Tools` to be of true value. Beyond that the various 'Thinking settings' for reasoning models are common to set and on OpenAI-based providers you can choose `ClientType`. Finally some scenario require you to specifiy a name for your Agent
+Most Agents needs `Instructions` and `Tools` to be of true value. Beyond that, the various 'Thinking settings' for reasoning models are common to set, and on OpenAI-based providers, you can choose `ClientType`. Finally, some scenarios require you to specify a name for your Agent
 
 | Property | Notes
 |---|---|
-| `Instructions` | Instructions is the LLMs System Message (sometimes also called the Developer Message). It allows you to steer the models, tone, rules and behaviour through Prompt Engeneering |
-| `Tools` | You can on an Agent set a collection of tools that Agent can choose to activate during a prompt (You often use the Instructions to steer the model on when and in what order tools should be called)<br/>- Tip: You can use [`AIToolsFactory`](AIToolsFactory) to help define your Tools beyond the normal `AIFunctionFactory` |
-| `ClientType` | In OpenAI-based systems (`OpenAI`, `ÀzureOpenAI`, `OpenRouter` and `XAI`) you can choose for each agent if you wish to use OpenAI's `ChatClient` protocol or their `ResponseAPI` protocol. By default an Agent use the `ClientType` defined on the parent [Connection](Connections) which have ChatClient as default, but you can override the default at connection level or directly on Agent creation using this property |
-| 'Thinking Settings' | Across the various providers there is different ways to set how much an LLM should 'think' before answering<br/>- On OpenAI-based Agents you can set the `ReasoningEffort` to `none`, `minimal`, `low`, `medium`, `high` or `xhigh`<br/>- On OpenAI-based Agent using the `ResponsesAPI` you can set the `ReasoningSummaryVerbosity` for what reasoning summary should be returned (aka text on what the model 'thought' about)<br/>- On `AnthropicAgents` you can set the `BudgetTokens` property to indicate how many tokens the Agent are allowed to think (minimum 1024 tokens)<br/>- On `GoogleAgents` you can set the `ThinkingBudget` property to indicate how many tokens the Agent are allowed to think |
 | `Name` | The Name of the Agent (Optional in most cases, but some scenarios do require one) |
+| `Instructions` | Instructions is the LLMs System Message (sometimes also called the Developer Message). It allows you to steer the models, tone, rules, and behaviour through Prompt Engineering |
+| `Tools` | You can on an Agent set a collection of tools that Agent can choose to activate during a prompt (You often use the Instructions to steer the model on when and in what order tools should be called)<br/>- Tip: You can use [`AIToolsFactory`](AIToolsFactory) to help define your Tools beyond the normal `AIFunctionFactory` |
+| `ClientType` | In OpenAI-based systems (`OpenAI`, `ÀzureOpenAI`, `OpenRouter`, and `XAI`), you can choose for each agent if you wish to use OpenAI's `ChatClient` protocol or their `ResponseAPI` protocol. By default, an Agent uses the `ClientType` defined on the parent [Connection](Connections), which has ChatClient as default, but you can override the default at the connection level or directly on Agent creation using this property |
+| 'Thinking Settings' | Across the various providers there is different ways to set how much an LLM should 'think' before answering<br/>- On OpenAI-based Agents you can set the `ReasoningEffort` to `none`, `minimal`, `low`, `medium`, `high` or `xhigh`<br/>- On OpenAI-based Agent using the `ResponsesAPI` you can set the `ReasoningSummaryVerbosity` for what reasoning summary should be returned (aka text on what the model 'thought' about)<br/>- On `AnthropicAgents` you can set the `BudgetTokens` property to indicate how many tokens the Agent are allowed to think (minimum 1024 tokens)<br/>- On `GoogleAgents` you can set the `ThinkingBudget` property to indicate how many tokens the Agent are allowed to think |
