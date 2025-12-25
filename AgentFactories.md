@@ -55,13 +55,23 @@ OpenAIAgent agent = agentFactory.CreateAgent(new AgentOptions
 
 ### Options you can provide while creating an Agent
 
-#### Mandatory options
+#### Mandatory Options
 
-| Mandatory Property | Required by | Notes
-|---|---|---|
-| `Model`| All | - In `AzureOpenAI`, you technically provide the 'DeploymentName' from https://ai.azure.com and not the `Model` name<br/>- Several of the Providers have a 'const' collection of Model-name, example [`OpenAIChatModels`](https://github.com/rwjdk/AgentFrameworkToolkit/blob/main/src/AgentFrameworkToolkit.OpenAI/OpenAIChatModels.cs)
-| `MaxOutputTokens` (Conditionally) | `Anthropic` | Only Anthropic has this requirement, and the rest can optionally set this
+In all AgentFactorries `Model` is mandatory; in `AnthropicAgentFactory`, the property `MaxOutputTokens` is also mandatory to set, while it is optional for the rest.
 
-#### Commonly used options
+| Property | Notes
+|---|---|
+| `Model`| - In `AzureOpenAI`, you technically provide the 'DeploymentName' from https://ai.azure.com and not the `Model` name<br/>- Several of the Providers have a 'const' collection of Model-name, example [`OpenAIChatModels`](https://github.com/rwjdk/AgentFrameworkToolkit/blob/main/src/AgentFrameworkToolkit.OpenAI/OpenAIChatModels.cs)
+| `MaxOutputTokens` | Only Anthropic has this requirement, and the rest can optionally set this.
 
-#### Less-used options
+#### Common Options
+
+Most Agents needs `Instructions` and `Tools` to be of true value. Beyond that the various 'Thinking settings' for reasoning models are common to set and on OpenAI-based providers you can choose `ClientType`. Finally some scenario require you to specifiy a name for your Agent
+
+| Property | Notes
+|---|---|
+| `Instructions` | Instructions is the LLMs System Message (sometimes also called the Developer Message). It allows you to steer the models, tone, rules and behaviour through Prompt Engeneering |
+| `Tools` | You can on an Agent set a collection of tools that Agent can choose to activate during a prompt (You often use the Instructions to steer the model on when and in what order tools should be called)<br/>- Tip: You can use [`AIToolsFactory`](AIToolsFactory) to help define your Tools beyond the normal `AIFunctionFactory` |
+| `ClientType` | In OpenAI-based systems (`OpenAI`, `ÀzureOpenAI`, `OpenRouter` and `XAI`) you can choose for each agent if you wish to use OpenAI's `ChatClient` protocol or their `ResponseAPI` protocol. By default an Agent use the `ClientType` defined on the parent [Connection](Connections) which have ChatClient as default, but you can override the default at connection level or directly on Agent creation using this property |
+| 'Thinking Settings' | Across the various providers there is different ways to set how much an LLM should 'think' before answering<br/>- On OpenAI-based Agents you can set the `ReasoningEffort` to `none`, `minimal`, `low`, `medium`, `high` or `xhigh`<br/>- On OpenAI-based Agent using the `ResponsesAPI` you can set the `ReasoningSummaryVerbosity` for what reasoning summary should be returned (aka text on what the model 'thought' about)<br/>- On `AnthropicAgents` you can set the `BudgetTokens` property to indicate how many tokens the Agent are allowed to think (minimum 1024 tokens)<br/>- On `GoogleAgents` you can set the `ThinkingBudget` property to indicate how many tokens the Agent are allowed to think |
+| `Name` | The Name of the Agent (Optional in most cases, but some scenarios do require one) |
