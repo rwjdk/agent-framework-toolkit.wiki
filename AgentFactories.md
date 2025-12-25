@@ -39,3 +39,29 @@ builder.Services.AddOpenAIAgentFactory(new OpenAIConnection
 
 Each AgentFactory has 2 `CreateAgent` methods; one with simplified options, and one with more advanced options
 
+```cs
+//Create your simplified Agent (Support 'model', 'instructions', 'name' and 'tools')
+OpenAIAgent agent = agentFactory.CreateAgent(model: "gpt-5", instructions: "You are a nice AI");
+
+//Create your more advanced Agent with access to all options
+OpenAIAgent agent = agentFactory.CreateAgent(new AgentOptions
+{
+    Model = "gpt-5",
+    ReasoningEffort = OpenAIReasoningEffort.Low, //Set reasoning effort
+    Instructions = "You are a nice AI", //The System Prompt
+    Tools = [], //Add your tools here
+});
+```
+
+### Options you can provide while creating an Agent
+
+#### Mandatory options
+
+| Mandatory Property | Required by | Notes
+|---|---|---|
+| `Model`| All | - In `AzureOpenAI`, you technically provide the 'DeploymentName' from https://ai.azure.com and not the `Model` name<br/>- Several of the Providers have a 'const' collection of Model-name, example [`OpenAIChatModels`](https://github.com/rwjdk/AgentFrameworkToolkit/blob/main/src/AgentFrameworkToolkit.OpenAI/OpenAIChatModels.cs)
+| `MaxOutputTokens` | `Anthropic` | Only Anthropic has this requirement, and the rest can optionally set this
+
+#### Commonly used options
+
+#### Less-used options
