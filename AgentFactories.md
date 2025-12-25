@@ -177,3 +177,13 @@ Here is a list of the remaining Options you can set on an Agent that are less co
 
 | Property | Notes
 |---|---|
+| `Id` | Set the ID of Agent (else a random GUID is assigned as ID) |
+| `Description` | Description of the Agent (not used by the LLM) and is purely informational |
+| `Temperature` | The Temperature of the LLM Call (1 = Normal; 0 = Less creativity) [ONLY NON-REASONING MODELS] |
+| `Services` | Setup Tool Calling Service Injection (See https://youtu.be/EGs-Myf5MB4 for more details) |
+| `LoggerFactory` | Setup logger Factory (Alternative to Middleware) |
+| `RawHttpCallDetails` | Intercept the raw HTTP Call to the LLM (great for advanced debugging sessions) |
+| `ClientFactory` | Interact with the underlying Client-factory (OpenAI-based Agents) |
+| `AIContextProviderFactory` | Set a ContextProviderFactory to intercept LLM Calls pre and post (see https://youtu.be/AndCk0HeddQ for more details) |
+| `ChatMessageStoreFactory` | Set a custom Message Store. See https://youtu.be/qbDIyFphZg4 for details |
+| `AdditionalChatClientAgentOptions` | Option to set even more options if not covered by AgentFrameworkToolkit |
