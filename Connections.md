@@ -29,7 +29,7 @@ OpenAIAgentFactory agentFactory = new OpenAIAgentFactory(connection);
 
 ```
 
-## Options on connections
+### All Options on connections
 Here is a list of all Properties on the various connection objects
 
 | Property| Decription & Notes | Supported Providers |
