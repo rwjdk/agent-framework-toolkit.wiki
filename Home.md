@@ -1,14 +1,11 @@
 ## Topics
-- [Connections](Connections) (`Antropic`, `Azure OpenAI`, `GitHub`, `Google`, `Mistral`, `OpenAI`, `OpenRouter`, `XAI`)
+- [Connections](Connections)
 
-- [AgentFactories](AgentFactories) (`Antropic`, `Azure OpenAI`, `GitHub`, `Google`, `Mistral`, `OpenAI`, `OpenRouter`, `XAI`)
+- [AgentFactories](AgentFactories)
 
-- [EmbeddingFactories](EmbeddingFactories) (`Azure OpenAI`, `Mistral`, `OpenAI`, `OpenRouter`)
+- [EmbeddingFactories](EmbeddingFactories) (`Azure OpenAI`, `Mistral`, `OpenAI` and `OpenRouter` only)
 
-- [AIToolsFactory](AIToolsFactory) (`Provider-independent`)
-  - GetTools
-  - GetRemoteMcpTools
-  - GetLocalMcpTools
+- [AIToolsFactory](AIToolsFactory)
 
 ## Provider Specific information
 | Provider | Supported Features | More Info |
