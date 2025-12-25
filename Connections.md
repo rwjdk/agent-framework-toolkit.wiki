@@ -28,10 +28,10 @@ OpenAIAgentFactory agentFactory = new OpenAIAgentFactory(connection);
 ```
 
 ## Options on connections
-| Property| Decription | Providers |
+| Property| Decription | Supported Providers |
 |---|---|---|
-| NetworkTimeout | Timeout Settings (if your LLM Calls takes longer that default HTTP Timeout) | All but `Google` |
-
+| `NetworkTimeout` | Timeout Settings (if your LLM Calls takes longer that default HTTP Timeout) | All but `Google` |
+| `AccessToken` | GitHub's alternative to `api-key` | `GitHub` |
 - 
 - Role Based Acccess Control is needed [Azure-based Connections only]
 - An alternative Endpoint to the default needs to be set [OpenAI-Based Providers]
