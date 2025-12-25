@@ -1,1 +1,1 @@
-[Home](Welcome-to-the-AgentFrameworkToolkit-wiki!)
+[Home](Home)
