@@ -6,9 +6,9 @@
 Each AgentFactory serves the same purpose of creating Agent Definitions for you to use to call the LLMs.
 
 ## Create the Agent Factory
-You have 2 ways to create an Agent Factory
+You have 2 ways to create an Agent Factory (using simplified connection info or a [Connection instance](Connections))
 
-**Option 1. Create a new instance manually (Simplified info or a [Connection instance](Connections))**
+**Option 1. Create a new instance manually**
 
 ```cs
 OpenAIAgentFactory agentFactory1 = new OpenAIAgentFactory("<api-key>");
@@ -22,7 +22,7 @@ OpenAIAgentFactory agentFactory2 = new OpenAIAgentFactory(new OpenAIConnection
 });
 
 ```
-**Option 2. Use Dependency Injection (Simplified info or a [Connection instance](Connections))**
+**Option 2. Use Dependency Injection**
 ```cs
 builder.Services.AddOpenAIAgentFactory("<api-key");
 
