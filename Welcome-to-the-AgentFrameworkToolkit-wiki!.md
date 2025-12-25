@@ -1,5 +1,3 @@
-Welcome to the AgentFrameworkToolkit wiki!
-
 ## Topics
 - [Connections](Connections) (`Antropic`, `Azure OpenAI`, `GitHub`, `Google`, `Mistral`, `OpenAI`, `OpenRouter`, `XAI`)
 
