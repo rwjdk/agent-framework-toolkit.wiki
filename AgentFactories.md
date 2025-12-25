@@ -60,7 +60,7 @@ OpenAIAgent agent = agentFactory.CreateAgent(new AgentOptions
 | Mandatory Property | Required by | Notes
 |---|---|---|
 | `Model`| All | - In `AzureOpenAI`, you technically provide the 'DeploymentName' from https://ai.azure.com and not the `Model` name<br/>- Several of the Providers have a 'const' collection of Model-name, example [`OpenAIChatModels`](https://github.com/rwjdk/AgentFrameworkToolkit/blob/main/src/AgentFrameworkToolkit.OpenAI/OpenAIChatModels.cs)
-| `MaxOutputTokens` | `Anthropic` | Only Anthropic has this requirement, and the rest can optionally set this
+| (`MaxOutputTokens`) | `Anthropic` | Only Anthropic has this requirement, and the rest can optionally set this
 
 #### Commonly used options
 
