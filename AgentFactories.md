@@ -1,7 +1,6 @@
 > [!NOTE]
 > In the sample below, we create and use an `OpenAIAgentFactory`, but all factories works the same (but with slight variations)
-> 
-> (`AnthropicAgentFactory`, `AzureOpenAIAgentFactory`,  `GitHubAgentFactory`, `GoogleAgentFactory`, `MistralAgentFactory`, `OpenAIAgentFactory`, `OpenRouterAgentFactory`, `OpenAIAgentFactory`)
+
 
 Each AgentFactory serves the same purpose of creating Agent Definitions for you to use to call the LLMs.
 
@@ -53,6 +52,20 @@ OpenAIAgent agent = agentFactory.CreateAgent(new AgentOptions
 });
 ```
 
+### The provider-specific Agents
+The `CreateAgent` methods gives back an provider-specific Agent; Example an `OpenAIAgent`. These agents are inheriting from standard `AIAgent` which means they are 100% compatible with the rest of Microsoft Agent Framework.
+
+```cs
+public class OpenAIAgent(AIAgent innerAgent) : AIAgent
+```
+
+If you for some reason do not wish to use these provider-specific agents (as you might wish to dynamically wish to make the same Agent from multiple providers you can refer to them as AIAgent without issue)
+
+```cs
+//Refering to an agent as an 'AIAgent' instead of an 'OpenAIAgent'
+AIAgent agent = agentFactory.CreateAgent("gpt-5");
+```
+
 ### Options you can provide while creating an Agent
 
 #### Mandatory Options
@@ -74,4 +87,93 @@ Most Agents needs `Instructions` and `Tools` to be of true value. Beyond that, t
 | `Instructions` | Instructions is the LLMs System Message (sometimes also called the Developer Message). It allows you to steer the models, tone, rules, and behaviour through Prompt Engineering |
 | `Tools` | You can on an Agent set a collection of tools that Agent can choose to activate during a prompt (You often use the Instructions to steer the model on when and in what order tools should be called)<br/>- Tip: You can use [`AIToolsFactory`](AIToolsFactory) to help define your Tools beyond the normal `AIFunctionFactory` |
 | `ClientType` | In OpenAI-based systems (`OpenAI`, `ÀzureOpenAI`, `OpenRouter`, and `XAI`), you can choose for each agent if you wish to use OpenAI's `ChatClient` protocol or their `ResponseAPI` protocol. By default, an Agent uses the `ClientType` defined on the parent [Connection](Connections), which has ChatClient as default, but you can override the default at the connection level or directly on Agent creation using this property |
-| 'Thinking Settings' | Across the various providers there is different ways to set how much an LLM should 'think' before answering<br/>- On OpenAI-based Agents you can set the `ReasoningEffort` to `none`, `minimal`, `low`, `medium`, `high` or `xhigh`<br/>- On OpenAI-based Agent using the `ResponsesAPI` you can set the `ReasoningSummaryVerbosity` for what reasoning summary should be returned (aka text on what the model 'thought' about)<br/>- On `AnthropicAgents` you can set the `BudgetTokens` property to indicate how many tokens the Agent are allowed to think (minimum 1024 tokens)<br/>- On `GoogleAgents` you can set the `ThinkingBudget` property to indicate how many tokens the Agent are allowed to think |
+| Thinking Settings | Across the various providers there is different ways to set how much an LLM should 'think' before answering<br/>- On OpenAI-based Agents you can set the `ReasoningEffort` to `none`, `minimal`, `low`, `medium`, `high` or `xhigh`<br/>- On OpenAI-based Agent using the `ResponsesAPI` you can set the `ReasoningSummaryVerbosity` for what reasoning summary should be returned (aka text on what the model 'thought' about)<br/>- On `AnthropicAgents` you can set the `BudgetTokens` property to indicate how many tokens the Agent are allowed to think (minimum 1024 tokens)<br/>- On `GoogleAgents` you can set the `ThinkingBudget` property to indicate how many tokens the Agent are allowed to think |
+
+#### Middleware Options
+
+In Agent Framework Toolkit, Middleware has been streamlined to be property-options instead of the regular `.AsBuilder` (which still works if you prefer that way; see below).
+
+##### `Tool Calling Middleware.`
+Tool Calling Middleware allows you to inspect, manipulate, and cancel tool calls. 
+
+If you just wish to get details on when a Tool Call happens, you can use the simplified `RawToolCallDetails`
+
+```cs
+OpenAIAgent agent = agentFactory.CreateAgent(new AgentOptions
+{
+    Model = "gpt-5",
+    RawToolCallDetails = details =>
+    {
+        FunctionInvocationContext context = details.Context; //Context of the Tool Call
+        Console.WriteLine(details.ToString()); //'ToString' version of the above
+    }
+});
+```
+
+If you need access to the full tool calling experience (to manipulate/cancel), you can use the advanced version of the Middleware like this
+
+```cs
+OpenAIAgent agent = agentFactory.CreateAgent(new AgentOptions
+{
+    Model = "gpt-5",
+    ToolCallingMiddleware = async (callingAgent, context, next, token) =>
+    {
+        //Inspect, Manipulate here...
+
+        return await next(context, token); //Do not call 'next' to cancel
+    }
+});
+```
+
+##### OpenTelemetry Middleware
+If you wish to use OpenTelemetry with your agent, you can specify your OpenTelemetry source in the following way
+
+```cs
+OpenAIAgent agent = agentFactory.CreateAgent(new AgentOptions
+{
+    Model = "gpt-5",
+    OpenTelemetryMiddleware = new OpenTelemetryMiddleware(
+        "MySource", //Set your source
+        telemetryAgent => telemetryAgent.EnableSensitiveData = true //configure the telemetry-agent
+        )
+});
+```
+
+##### Logging Middleware
+If you wish to use traditional Logging via ILogger instead of OpenTelemetry, you can do it like this
+
+```cs
+OpenAIAgent agent = agentFactory.CreateAgent(new AgentOptions
+{
+    Model = "gpt-5",
+    LoggingMiddleware = new LoggingMiddleware(new MyLoggerFactory(), loggingAgent => /* optional configuration */)
+});
+
+public class MyLoggerFactory : ILoggerFactory
+{
+    ...
+}
+```
+
+> [!TIP]
+> If you need support for more advanced/custom Middleware, you can use the regular `.AsBuilder` approach
+
+```cs
+AIAgent agent = agentFactory.CreateAgent(new AgentOptions
+{
+    Model = "gpt-5",
+})
+.AsBuilder()
+.Use(...) //Add your advanced/custom middleware here
+.Build();
+
+//Bonus: If you still want an 'OpenAIAgent', you can do the following
+OpenAIAgent openAIAgent = new OpenAIAgent(agent);
+```
+
+#### Less Common Options
+
+Here is a list of the remaining Options you can set on an Agent that are less common, but might be needed in advanced/nice/provider-specific scenarios
+
+| Property | Notes
+|---|---|
