@@ -1,4 +1,9 @@
-All providers of [AgentFactories](AgentFactories) and [EmbeddingFactories](EmbeddingFactories) need credentials to authenticate against the underlying services.
+> [!CAUTION]
+> Remember to always store secrets like `api-key` in UserSecrets, Environment Variables, Key Vaults, or similar; NEVER directly in the code!
+
+## What are connections?
+
+[AgentFactories](AgentFactories) and [EmbeddingFactories](EmbeddingFactories) need credentials to authenticate against the underlying services. 
 
 Often, such credentials are a single `api-key` (or an `endpoint` + `api-key`) that can be given to a factory:
 
@@ -8,11 +13,8 @@ OpenAIAgentFactory agentFactory = new OpenAIAgentFactory("<api-key>");
 
 ```
 
-> [!CAUTION]
-> Remember to always store secrets like `api-key` in UserSecrets, Environment Variables, Key Vaults, or similar; NEVER directly in the code!
-
-## Advanced and Provider Specific Settings
-In more advanced cases, however, you might need additional settings for the connection, such as timeouts, endpoints, in which case you make a provider-specific `Connection` object:
+## Advanced and Provider Specific options
+In more advanced cases, you might need additional options for the connection, such as timeouts, endpoints, in which case you make a provider-specific `Connection` object:
 
 ```cs
 //Sample: Creating an OpenAI Connection
@@ -28,6 +30,8 @@ OpenAIAgentFactory agentFactory = new OpenAIAgentFactory(connection);
 ```
 
 ## Options on connections
+Here is a list of all Properties on the various connection objects
+
 | Property| Decription & Notes | Supported Providers |
 |---|---|---|
 | `ApiKey` | The API-Key to authenticate against the LLM <br/>- `GitHub`'s api-key is called `AccessToken`<br/> - `AzureOpenAI` offer an RBAC alternative | All | 
