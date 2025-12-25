@@ -37,7 +37,7 @@ builder.Services.AddOpenAIAgentFactory(new OpenAIConnection
 
 ## Using AgentFactory to create Agents
 
-Each AgentFactory has 2 `CreateAgent` methods; one with simplified options, and one with more advanced options
+Each AgentFactory has 2 `CreateAgent` method overloads: one with simplified options, and one with more advanced options
 
 ```cs
 //Create your simplified Agent (Support 'model', 'instructions', 'name' and 'tools')
