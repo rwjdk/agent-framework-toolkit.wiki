@@ -67,5 +67,5 @@ await using McpClientTools localTools = await toolsFactory.GetToolsFromLocalMcpA
 IList<AITool> localMcpTools = localTools.Tools;
 ```
 
-> [!NOTE]
-> `McpClientTools` should be kept while the tools are in use and disposed (`await using`) to shut down the underlying MCP client.
+> [!WARNING]
+> `McpClientTools` should be kept while the tools are in use and disposed (`await using`) to shut down the underlying MCP client when not needed anymore.
