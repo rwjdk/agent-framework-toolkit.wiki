@@ -16,4 +16,4 @@
 - [Mistral](Mistral)
 - [OpenAI](OpenAI)
 - [OpenRouter](OpenRouter)
-- [XAI (Grok)](XAI)
+- [XAI](XAI)
