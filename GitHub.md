@@ -1,5 +1,3 @@
-# GitHub Models
-
 ## Features
 - AgentFactory (`GitHubAgentFactory`)
 - AIToolsFactory integration (tools in `GitHubAgentOptions.Tools`)

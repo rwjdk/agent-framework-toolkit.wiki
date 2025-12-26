@@ -1,5 +1,3 @@
-# Anthropic (Claude)
-
 ## Features
 - AgentFactory (`AnthropicAgentFactory`)
 - AIToolsFactory integration (tools in `AnthropicAgentOptions.Tools`)

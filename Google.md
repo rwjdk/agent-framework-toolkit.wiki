@@ -1,5 +1,3 @@
-# Google (Gemini)
-
 ## Features
 - AgentFactory (`GoogleAgentFactory`)
 - AIToolsFactory integration (tools in `GoogleAgentOptions.Tools`)

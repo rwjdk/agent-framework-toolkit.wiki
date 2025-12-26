@@ -1,5 +1,3 @@
-# Mistral
-
 ## Features
 - AgentFactory (`MistralAgentFactory`)
 - AIToolsFactory integration (tools in `MistralAgentOptions.Tools`)

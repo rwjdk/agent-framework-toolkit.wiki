@@ -1,5 +1,3 @@
-# XAI (Grok)
-
 ## Features
 - AgentFactory (`XAIAgentFactory`)
 - AIToolsFactory integration (tools in `AgentOptions.Tools`)

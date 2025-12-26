@@ -1,5 +1,3 @@
-# Azure OpenAI
-
 ## Features
 - AgentFactory (`AzureOpenAIAgentFactory`)
 - AIToolsFactory integration (tools in `AgentOptions.Tools`)

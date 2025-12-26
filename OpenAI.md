@@ -1,5 +1,3 @@
-# OpenAI
-
 ## Features
 - AgentFactory (`OpenAIAgentFactory`)
 - AIToolsFactory integration (tools in `AgentOptions.Tools`)

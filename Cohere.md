@@ -1,5 +1,3 @@
-# Cohere
-
 ## Features
 - AgentFactory (`CohereAgentFactory`)
 - AIToolsFactory integration (tools in `AgentOptions.Tools`)

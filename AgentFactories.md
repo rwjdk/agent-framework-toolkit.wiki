@@ -1,5 +1,5 @@
 > [!NOTE]
-> In the sample below, we create and use an `OpenAIAgentFactory`, but all factories work the same (but with slight variations of what options are available)
+> In the samples below, we create and use an `OpenAIAgentFactory`, but all factories work the same (but with slight variations of what options are available)
 
 Each AgentFactory serves the same purpose of creating Agent Definitions for you to use to call the LLMs.
 

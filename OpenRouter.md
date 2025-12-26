@@ -1,5 +1,3 @@
-# OpenRouter
-
 ## Features
 - AgentFactory (`OpenRouterAgentFactory`)
 - AIToolsFactory integration (tools in `AgentOptions.Tools`)
