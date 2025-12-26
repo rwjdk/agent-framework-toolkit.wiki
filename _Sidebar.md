@@ -1,3 +1,6 @@
+## Welcome
+- [Home](Home)
+
 ## Features
 - [Connections](Connections)
 - [AgentFactories](AgentFactories)
