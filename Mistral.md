@@ -1,3 +1,5 @@
+[![NuGet](https://img.shields.io/badge/NuGet-blue?style=for-the-badge)](https://www.nuget.org/packages/AgentFrameworkToolkit.Mistral) [![README](https://img.shields.io/badge/-README-gray?style=for-the-badge)](https://github.com/rwjdk/AgentFrameworkToolkit/tree/main/src/AgentFrameworkToolkit.Mistral/README.md)
+
 ## Features
 - AgentFactory (`MistralAgentFactory`)
 - AIToolsFactory integration (tools in `MistralAgentOptions.Tools`)

@@ -1,3 +1,5 @@
+[![NuGet](https://img.shields.io/badge/NuGet-blue?style=for-the-badge)](https://www.nuget.org/packages/AgentFrameworkToolkit.XAI) [![README](https://img.shields.io/badge/-README-gray?style=for-the-badge)](https://github.com/rwjdk/AgentFrameworkToolkit/tree/main/src/AgentFrameworkToolkit.XAI/README.md)
+
 ## Features
 - AgentFactory (`XAIAgentFactory`)
 - AIToolsFactory integration (tools in `AgentOptions.Tools`)
