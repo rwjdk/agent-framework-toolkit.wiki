@@ -69,3 +69,13 @@ IList<AITool> localMcpTools = localTools.Tools;
 
 > [!WARNING]
 > `McpClientTools` should be kept while the tools are in use and disposed (`await using`) to shut down the underlying MCP client when not needed anymore.
+
+## Tools from AgentSkills (https://agentskills.io/)
+
+Get tools from AgentSkills (see dedicated [ReadMe](https://github.com/rwjdk/AgentFrameworkToolkit/tree/main/src/AgentSkillsDotNet#readme) on AgentSkillsDotNet for more information)
+
+```cs
+AIToolsFactory toolsFactory = new AIToolsFactory();
+AgentSkills agentSkills = toolsFactory.GetToolsFromAgentSkills("<FolderToAgentSkills>");
+IList<AITool> tools = agentSkills.GetAsTools();
+```
