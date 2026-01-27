@@ -6,8 +6,10 @@
 - [AgentFactories](AgentFactories)
 - [EmbeddingFactories](EmbeddingFactories)
 - [AIToolsFactory](AIToolsFactory)
+- [Common Tools](CommonTools)
 
 ## Providers
+- [Amazon Bedrock](AmazonBedrock)
 - [Anthropic](Anthropic)
 - [Azure OpenAI](AzureOpenAI)
 - [Cohere](Cohere)

@@ -9,8 +9,10 @@ It also includes `AIToolsFactory` helpers for turning classes into tools and for
 - [AgentFactories](AgentFactories)
 - [EmbeddingFactories](EmbeddingFactories)
 - [AIToolsFactory](AIToolsFactory)
+- [Common Tools](CommonTools)
 
 ## Providers
+- [Amazon Bedrock](AmazonBedrock)
 - [Anthropic](Anthropic)
 - [Azure OpenAI](AzureOpenAI)
 - [Cohere](Cohere)

@@ -1,5 +1,9 @@
 > [!NOTE]
-> `AIToolsFactory` is shared among all the providers (provider-independent) and can be used directly with AIAgent's in Microsoft Agent Framework, should you not wish to the the AgentFactories.
+> `AIToolsFactory` is shared among all the providers (provider-independent) and can be used directly with `AIAgent` in Microsoft Agent Framework, should you not wish to use the AgentFactories.
+
+## Packages
+- Core: `dotnet add package AgentFrameworkToolkit.Tools`
+- MCP support: `dotnet add package AgentFrameworkToolkit.Tools.ModelContextProtocol`
 
 ## Define your tools with the `[AITool]` attribute
 In order to use the AIToolsFactory you need to add the `[AITool]` attribute to the methods you consider as Tools
@@ -47,6 +51,11 @@ You can Dependency Inject the `AIToolsFactory` if you wish instead of creating o
 ```cs
 builder.Services.AddAIToolFactory();
 ```
+
+## Common tools
+Agent Framework Toolkit includes a set of provider-independent, ready-to-use tools for common scenarios (file system, HTTP, time, weather, and website content).
+
+See [CommonTools](CommonTools).
 
 ## Tools from Model Context Protocol (MCP)
 

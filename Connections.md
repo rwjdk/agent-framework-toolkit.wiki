@@ -32,14 +32,21 @@ OpenAIAgentFactory agentFactory = new OpenAIAgentFactory(connection);
 ### All Options on connections
 Here is a list of all Properties on the various connection objects
 
-| Property| Decription & Notes | Supported Providers |
+| Property| Description & Notes | Supported Providers |
 |---|---|---|
-| `ApiKey` | The API-Key to authenticate against the LLM <br/>- `GitHub`'s api-key is called `AccessToken`<br/> - `AzureOpenAI` offer an RBAC alternative | All | 
-| `NetworkTimeout` | Timeout Settings (if your LLM Calls take longer than the default HTTP Timeout) | All but `Google` |
+| `ApiKey` | The API-Key to authenticate against the LLM <br/>- `GitHub` uses `AccessToken` instead<br/>- `AzureOpenAI` offer an RBAC alternative<br/>- `AmazonBedrock` uses a bearer token applied via `AWS_BEARER_TOKEN_BEDROCK` (if not already defined) | Most | 
+| `AccessToken` | GitHub Models access token (fine-grained PAT with Models access) | `GitHub` |
+| `Region` | AWS region for Amazon Bedrock Runtime (`RegionEndpoint`) | `AmazonBedrock` |
+| `NetworkTimeout` | Timeout Settings (if your LLM Calls take longer than the default HTTP Timeout) | All |
 | `DefaultClientType` | Control if Agents created should use `ChatClient` or `Responses API` protocol if not specified specifically by the Agent <br/>- Default is `ChatClient` | `AzureOpenAI`, `OpenAI`, `OpenRouter`, `XAI`| 
-| `Endpoint` | Control the Endpoint the LLM Talk to <br/>- Mandatory for `AzureOpenAI`; for the rest, this is optional<br/>- Can be used in `OpenAI` to implement 3rd party OpenAI providers | `AzureOpenAI`, `OpenAI`, `OpenRouter`, `XAI`| 
+| `Endpoint` | Control the Endpoint the LLM Talk to <br/>- Mandatory for `AzureOpenAI`; for the rest, this is optional<br/>- Can be used in `OpenAI` to implement 3rd party OpenAI providers | `AzureOpenAI`, `OpenAI`, `OpenRouter`, `XAI`, `Anthropic`| 
 | `AdditionalOpenAIClientOptions` | Option to set additional OpenAIClientOptions <br>- Used for not out of the box scenarios for this toolkit | `OpenAI`, `OpenRouter`, `XAI` | 
-| `Credentials` (TokenCredentials) | Azure Role Based Access Control <br/> - Use Standard Azure RBAC like example `AzureCliCredential` | `AzureOpenAI` | 
+| `Credentials` (`TokenCredential`) | Azure Role Based Access Control <br/> - Use Standard Azure RBAC like example `AzureCliCredential` | `AzureOpenAI` | 
+| `AutoCorrectFoundryEndpoint` | Autocorrect Foundry project URLs like `https://[name].services.ai.azure.com/api/projects/[project]` to `https://[name].services.ai.azure.com` (Default = `true`) | `AzureOpenAI` |
 | `AdditionalAzureOpenAIClientOptions` | Option to set additional AzureOpenAIClientOptions <br>- Used for not out of the box scenarios for this toolkit | `AzureOpenAI` | 
 | `AdditionalAzureAIInferenceClientOptions` | Option to set additional AzureAIInferenceClientOptions <br/>- Used for not out of the box scenarios for this toolkit | `GitHub` | 
-| `Adapter` (IPlatformAdapter) | Option to set additional Google specific connection details AzureAIInferenceClientOptions | `Google` | 
+| `VertexAI` | If set, uses Vertex AI APIs instead of Gemini API | `Google` |
+| `Credential` (`ICredential`) | Vertex-only credentials | `Google` |
+| `Project` | Vertex-only project id | `Google` |
+| `Location` | Vertex-only location | `Google` |
+| `HttpOptions` | Advanced Google HTTP options | `Google` |

@@ -3,7 +3,8 @@
 ## Features
 - AgentFactory (`GoogleAgentFactory`)
 - AIToolsFactory integration (tools in `GoogleAgentOptions.Tools`)
-- Thinking budget via `ThinkingBudget`
+- EmbeddingFactory (`GoogleEmbeddingFactory`)
+- Thinking controls via `ThinkingBudget` (Gemini < 3) or `ThinkingLevel` + `IncludeThoughts` (Gemini 3+)
 
 ## Package
 `dotnet add package AgentFrameworkToolkit.Google`
@@ -22,9 +23,22 @@ AgentRunResponse response = await agent.RunAsync("Hello World");
 Console.WriteLine(response);
 ```
 
+## Embeddings
+```cs
+GoogleEmbeddingFactory embeddingFactory = new("<apiKey>");
+IEmbeddingGenerator<string, Embedding<float>> generator =
+    embeddingFactory.GetEmbeddingGenerator("gemini-embedding-001", dimensions: 3072);
+Embedding<float> embedding = await generator.GenerateAsync("Hello");
+```
+
 ## Connection options
-- `ApiKey` (required)
-- `Adapter` (`IPlatformAdapter`, optional)
+- `ApiKey` (Gemini API key, optional depending on usage)
+- `VertexAI` (optional, use Vertex AI APIs)
+- `Credential` (Vertex-only, optional)
+- `Project` (Vertex-only, optional)
+- `Location` (Vertex-only, optional)
+- `NetworkTimeout` (optional)
+- `HttpOptions` (optional)
 
 ## Dependency injection
 ```cs
@@ -33,7 +47,10 @@ builder.Services.AddGoogleAgentFactory(new GoogleConnection
 {
     ApiKey = "<apiKey>"
 });
+
+builder.Services.AddGoogleEmbeddingFactory("<apiKey>");
 ```
 
 ## Notes
 - See [AgentFactories](AgentFactories) and [AIToolsFactory](AIToolsFactory) for shared options.
+- See [EmbeddingFactories](EmbeddingFactories) for additional embedding examples.

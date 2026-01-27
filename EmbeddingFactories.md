@@ -1,5 +1,5 @@
 > [!NOTE]
-> EmbeddingFactories are available for `AzureOpenAI`, `OpenAI`, `Mistral`, and `OpenRouter` only.
+> EmbeddingFactories are available for `AzureOpenAI`, `OpenAI`, `Mistral`, `OpenRouter`, and `Google` only.
 > 
 > In the samples below, we create and use an `OpenAIEmbeddingFactory`, but all factories work the same (but with slight variations of what options are available)
 
@@ -48,3 +48,6 @@ GeneratedEmbeddings<Embedding<float>> batch = await openAiFactory.GenerateAsync(
 
 > [!NOTE]
 > Mistral's `GetEmbeddingGenerator` does not take a model; instead set `EmbeddingGenerationOptions.ModelId` when generating.
+
+> [!NOTE]
+> Google's `GetEmbeddingGenerator` takes a model and optionally a `dimensions` argument (for example 768, 1536, or 3072).

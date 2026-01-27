@@ -27,6 +27,7 @@ Console.WriteLine(response);
 ## Connection options
 - `ApiKey` (required)
 - `NetworkTimeout` (optional)
+- `Endpoint` (optional, override base URL)
 
 ## Dependency injection
 ```cs

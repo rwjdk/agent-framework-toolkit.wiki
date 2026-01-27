@@ -39,6 +39,7 @@ Embedding<float> embedding = await generator.GenerateAsync("Hello");
 - `ApiKey` or `Credentials` (TokenCredential) for RBAC
 - `NetworkTimeout`
 - `DefaultClientType`
+- `AutoCorrectFoundryEndpoint` (optional, defaults to `true`)
 - `AdditionalAzureOpenAIClientOptions`
 
 ## Dependency injection
