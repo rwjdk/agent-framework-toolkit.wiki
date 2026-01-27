@@ -185,5 +185,5 @@ Here is a list of the remaining Options you can set on an Agent that are less co
 | `RawHttpCallDetails` | Intercept the raw HTTP Call to the LLM (great for advanced debugging sessions) |
 | `ClientFactory` | Interact with the underlying Client-factory (OpenAI-based Agents) |
 | `AIContextProviderFactory` | Set a ContextProviderFactory to intercept LLM Calls pre and post (see https://youtu.be/AndCk0HeddQ for more details) |
-| `ChatMessageStoreFactory` | Set a custom Message Store. See https://youtu.be/qbDIyFphZg4 for details |
+| `ChatHistoryProviderFactory` | Set a custom Chat History Provider. See https://youtu.be/qbDIyFphZg4 for details |
 | `AdditionalChatClientAgentOptions` | Option to set even more options if not covered by AgentFrameworkToolkit |
