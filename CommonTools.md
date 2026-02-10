@@ -24,8 +24,23 @@ OpenAIAgent agent = agentFactory.CreateAgent(new AgentOptions
     Tools =
     [
         ..toolsFactory.GetTimeTools(),
+        ..toolsFactory.GetRandomTools(),
         ..toolsFactory.GetWebsiteTools(),
-        ..toolsFactory.GetHttpClientTools()
+        ..toolsFactory.GetHttpClientTools(),
+        ..toolsFactory.GetEmailTools(new GetEmailToolsOptions
+        {
+            EmailToolsOptions = new EmailToolsOptions
+            {
+                Host = "smtp.example.com",
+                Port = 587,
+                UseSecureConnection = true,
+                Username = "<smtp-username>",
+                Password = "<smtp-password>",
+                FromAddress = "agent@example.com",
+                FromDisplayName = "Agent",
+                ConfineSendingToTheseDomains = ["example.com"]
+            }
+        })
     ]
 });
 ```
@@ -95,6 +110,36 @@ IList<AITool> tools = toolsFactory.GetTimeTools(new GetTimeToolsOptions
 });
 ```
 
+## RandomTools
+
+Random tools provide random integer and random double generation.
+
+### Tool names
+`get_random_integer`, `get_random_double`
+
+### Options
+- `GetRandomToolsOptions.GetRandomInteger` (default: `true`)
+- `GetRandomToolsOptions.GetRandomDouble` (default: `true`)
+- `GetRandomIntegerOptions.DefaultMin` / `GetRandomIntegerOptions.DefaultMax` (defaults: `0` / `100`)
+- `GetRandomDoubleOptions.DefaultMin` / `GetRandomDoubleOptions.DefaultMax` (defaults: `0.0` / `1.0`)
+
+```cs
+AIToolsFactory toolsFactory = new();
+IList<AITool> tools = toolsFactory.GetRandomTools(new GetRandomToolsOptions
+{
+    GetRandomIntegerOptions = new GetRandomIntegerOptions
+    {
+        DefaultMin = 1,
+        DefaultMax = 101
+    },
+    GetRandomDoubleOptions = new GetRandomDoubleOptions
+    {
+        DefaultMin = 0.5,
+        DefaultMax = 10.0
+    }
+});
+```
+
 ## WeatherTools (OpenWeatherMap)
 
 Weather tools use the OpenWeatherMap API and require an API key.
@@ -126,3 +171,39 @@ IList<AITool> tools = toolsFactory.GetWebsiteTools(new GetWebsiteToolsOptions
 });
 ```
 
+## EmailTools
+
+Email tools send emails through SMTP.
+
+### Tool names
+`send_email`
+
+### Options
+- `EmailToolsOptions.Host` (required)
+- `EmailToolsOptions.Port` (default: `587`)
+- `EmailToolsOptions.UseSecureConnection` (default: `true`)
+- `EmailToolsOptions.Username` and `EmailToolsOptions.Password` (optional, must be provided together)
+- `EmailToolsOptions.FromAddress` (required)
+- `EmailToolsOptions.FromDisplayName` (optional)
+- `EmailToolsOptions.ConfineSendingToTheseDomains` (optional)
+
+```cs
+AIToolsFactory toolsFactory = new();
+IList<AITool> tools = toolsFactory.GetEmailTools(new GetEmailToolsOptions
+{
+    EmailToolsOptions = new EmailToolsOptions
+    {
+        Host = "smtp.example.com",
+        Port = 587,
+        UseSecureConnection = true,
+        Username = "<smtp-username>",
+        Password = "<smtp-password>",
+        FromAddress = "agent@example.com",
+        FromDisplayName = "Agent",
+        ConfineSendingToTheseDomains = ["example.com"]
+    }
+});
+```
+
+> [!WARNING]
+> Store SMTP credentials in secure configuration or secret stores and do not hardcode them. If possible, set `EmailToolsOptions.ConfineSendingToTheseDomains` so the tool can only send to approved recipient domains.

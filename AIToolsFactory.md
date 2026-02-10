@@ -53,7 +53,7 @@ builder.Services.AddAIToolFactory();
 ```
 
 ## Common tools
-Agent Framework Toolkit includes a set of provider-independent, ready-to-use tools for common scenarios (file system, HTTP, time, weather, and website content).
+Agent Framework Toolkit includes a set of provider-independent, ready-to-use tools for common scenarios (file system, HTTP, time, random number generation, weather, website content, and SMTP email).
 
 See [CommonTools](CommonTools).
 
