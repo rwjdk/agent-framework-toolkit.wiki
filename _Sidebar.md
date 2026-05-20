@@ -7,11 +7,15 @@
 - [EmbeddingFactories](EmbeddingFactories)
 - [AIToolsFactory](AIToolsFactory)
 - [Common Tools](CommonTools)
+- [Model Context Protocol](ModelContextProtocol)
+- [AgentSkillsDotNet](AgentSkillsDotNet)
+- [Batch Runners](BatchRunners)
 
 ## Providers
 - [Amazon Bedrock](AmazonBedrock)
 - [Anthropic](Anthropic)
 - [Azure OpenAI](AzureOpenAI)
+- [Cerebras](Cerebras)
 - [Cohere](Cohere)
 - [GitHub Models](GitHub)
 - [Google](Google)

@@ -4,6 +4,7 @@
 - AgentFactory (`AzureOpenAIAgentFactory`)
 - AIToolsFactory integration (tools in `AgentOptions.Tools`)
 - EmbeddingFactory (`AzureOpenAIEmbeddingFactory`)
+- BatchRunner (`AzureOpenAIBatchRunner`)
 - OpenAI-style reasoning settings and `ClientType` (ChatClient or ResponsesApi)
 
 ## Package
@@ -58,3 +59,4 @@ builder.Services.AddAzureOpenAIEmbeddingFactory("<endpoint>", "<apiKey>");
 - See [AgentFactories](AgentFactories) for shared agent options and middleware.
 - See [EmbeddingFactories](EmbeddingFactories) for additional embedding examples.
 - See [AIToolsFactory](AIToolsFactory) for tool creation and MCP support.
+- See [BatchRunners](BatchRunners) for Azure OpenAI batch jobs.

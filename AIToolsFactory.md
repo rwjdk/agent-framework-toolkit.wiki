@@ -4,6 +4,7 @@
 ## Packages
 - Core: `dotnet add package AgentFrameworkToolkit.Tools`
 - MCP support: `dotnet add package AgentFrameworkToolkit.Tools.ModelContextProtocol`
+- AgentSkills support: `dotnet add package AgentSkillsDotNet`
 
 ## Define your tools with the `[AITool]` attribute
 In order to use the AIToolsFactory you need to add the `[AITool]` attribute to the methods you consider as Tools
@@ -79,12 +80,16 @@ IList<AITool> localMcpTools = localTools.Tools;
 > [!WARNING]
 > `McpClientTools` should be kept while the tools are in use and disposed (`await using`) to shut down the underlying MCP client when not needed anymore.
 
+See [ModelContextProtocol](ModelContextProtocol).
+
 ## Tools from AgentSkills (https://agentskills.io/)
 
-Get tools from AgentSkills (see dedicated [ReadMe](https://github.com/rwjdk/AgentFrameworkToolkit/tree/main/src/AgentSkillsDotNet#readme) on AgentSkillsDotNet for more information)
+Get tools from AgentSkills.
 
 ```cs
 AIToolsFactory toolsFactory = new AIToolsFactory();
 AgentSkills agentSkills = toolsFactory.GetToolsFromAgentSkills("<FolderToAgentSkills>");
 IList<AITool> tools = agentSkills.GetAsTools();
 ```
+
+See [AgentSkillsDotNet](AgentSkillsDotNet).

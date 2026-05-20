@@ -4,6 +4,8 @@
 - AgentFactory (`AnthropicAgentFactory`)
 - AIToolsFactory integration (tools in `AnthropicAgentOptions.Tools`)
 - Thinking budget via `BudgetTokens`
+- Adaptive thinking via `UseAdaptiveThinking`
+- Cache control via `CacheControlTimeToLive`
 - Requires `MaxOutputTokens` on agent creation
 
 ## Package
@@ -17,6 +19,7 @@ AnthropicAgent agent = agentFactory.CreateAgent(new AnthropicAgentOptions
     Model = "claude-haiku-4-5",
     MaxOutputTokens = 2000,
     BudgetTokens = 1024,
+    CacheControlTimeToLive = null,
     Instructions = "You are a nice AI"
 });
 
@@ -28,6 +31,12 @@ Console.WriteLine(response);
 - `ApiKey` (required)
 - `NetworkTimeout` (optional)
 - `Endpoint` (optional, override base URL)
+
+## Anthropic-specific agent options
+- `MaxOutputTokens` is required.
+- `BudgetTokens` sets the thinking budget.
+- `UseAdaptiveThinking` enables adaptive thinking.
+- `CacheControlTimeToLive` controls prompt cache behavior when cache control is used.
 
 ## Dependency injection
 ```cs

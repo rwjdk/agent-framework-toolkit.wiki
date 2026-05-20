@@ -4,7 +4,10 @@
 - AgentFactory (`OpenAIAgentFactory`)
 - AIToolsFactory integration (tools in `AgentOptions.Tools`)
 - EmbeddingFactory (`OpenAIEmbeddingFactory`)
+- BatchRunner (`OpenAIBatchRunner`)
 - OpenAI reasoning controls and `ClientType` (ChatClient or ResponsesApi)
+- `StoredOutputEnabled` for the OpenAI `store` setting
+- `ServiceTier` for OpenAI service tier selection
 
 ## Package
 `dotnet add package AgentFrameworkToolkit.OpenAI`
@@ -38,6 +41,13 @@ Embedding<float> embedding = await generator.GenerateAsync("Hello");
 - `DefaultClientType`
 - `AdditionalOpenAIClientOptions`
 
+## OpenAI-specific agent options
+- `ReasoningEffort`
+- `ReasoningSummaryVerbosity` (Responses API)
+- `StoredOutputEnabled` (maps to OpenAI's `store` setting)
+- `ServiceTier` (OpenAI direct only)
+- `ClientType` (ChatClient or ResponsesApi)
+
 ## Dependency injection
 ```cs
 builder.Services.AddOpenAIAgentFactory("<apiKey>");
@@ -54,3 +64,4 @@ builder.Services.AddOpenAIEmbeddingFactory("<apiKey>");
 - See [AgentFactories](AgentFactories) for shared options and middleware.
 - See [EmbeddingFactories](EmbeddingFactories) for more examples.
 - See [AIToolsFactory](AIToolsFactory) for tool creation and MCP support.
+- See [BatchRunners](BatchRunners) for OpenAI batch jobs.

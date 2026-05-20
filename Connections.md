@@ -38,9 +38,9 @@ Here is a list of all Properties on the various connection objects
 | `AccessToken` | GitHub Models access token (fine-grained PAT with Models access) | `GitHub` |
 | `Region` | AWS region for Amazon Bedrock Runtime (`RegionEndpoint`) | `AmazonBedrock` |
 | `NetworkTimeout` | Timeout Settings (if your LLM Calls take longer than the default HTTP Timeout) | All |
-| `DefaultClientType` | Control if Agents created should use `ChatClient` or `Responses API` protocol if not specified specifically by the Agent <br/>- Default is `ChatClient` | `AzureOpenAI`, `OpenAI`, `OpenRouter`, `XAI`| 
-| `Endpoint` | Control the Endpoint the LLM Talk to <br/>- Mandatory for `AzureOpenAI`; for the rest, this is optional<br/>- Can be used in `OpenAI` to implement 3rd party OpenAI providers | `AzureOpenAI`, `OpenAI`, `OpenRouter`, `XAI`, `Anthropic`| 
-| `AdditionalOpenAIClientOptions` | Option to set additional OpenAIClientOptions <br>- Used for not out of the box scenarios for this toolkit | `OpenAI`, `OpenRouter`, `XAI` | 
+| `DefaultClientType` | Control if Agents created should use `ChatClient` or `Responses API` protocol if not specified specifically by the Agent <br/>- Default is `ChatClient` | `AzureOpenAI`, `OpenAI`, `OpenRouter`, `XAI`, `Cerebras`| 
+| `Endpoint` | Control the Endpoint the LLM Talk to <br/>- Mandatory for `AzureOpenAI`; for the rest, this is optional<br/>- Can be used in `OpenAI` to implement 3rd party OpenAI providers | `AzureOpenAI`, `OpenAI`, `OpenRouter`, `XAI`, `Anthropic`, `Cerebras`| 
+| `AdditionalOpenAIClientOptions` | Option to set additional OpenAIClientOptions <br>- Used for not out of the box scenarios for this toolkit | `OpenAI`, `OpenRouter`, `XAI`, `Cerebras` | 
 | `Credentials` (`TokenCredential`) | Azure Role Based Access Control <br/> - Use Standard Azure RBAC like example `AzureCliCredential` | `AzureOpenAI` | 
 | `AutoCorrectFoundryEndpoint` | Autocorrect Foundry project URLs like `https://[name].services.ai.azure.com/api/projects/[project]` to `https://[name].services.ai.azure.com` (Default = `true`) | `AzureOpenAI` |
 | `AdditionalAzureOpenAIClientOptions` | Option to set additional AzureOpenAIClientOptions <br>- Used for not out of the box scenarios for this toolkit | `AzureOpenAI` | 

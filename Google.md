@@ -40,6 +40,10 @@ Embedding<float> embedding = await generator.GenerateAsync("Hello");
 - `NetworkTimeout` (optional)
 - `HttpOptions` (optional)
 
+## Google-specific agent options
+- `ThinkingBudget` for Gemini versions before Gemini 3.
+- `ThinkingLevel` and `IncludeThoughts` for Gemini 3+.
+
 ## Dependency injection
 ```cs
 builder.Services.AddGoogleAgentFactory("<apiKey>");
