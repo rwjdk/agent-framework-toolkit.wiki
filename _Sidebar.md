@@ -17,7 +17,6 @@
 - [Azure OpenAI](AzureOpenAI)
 - [Cerebras](Cerebras)
 - [Cohere](Cohere)
-- [GitHub Models](GitHub)
 - [Google](Google)
 - [Mistral](Mistral)
 - [OpenAI](OpenAI)
