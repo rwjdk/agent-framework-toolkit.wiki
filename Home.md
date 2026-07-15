@@ -20,7 +20,6 @@ It also includes `AIToolsFactory` helpers for turning classes into tools and for
 - [Azure OpenAI](AzureOpenAI)
 - [Cerebras](Cerebras)
 - [Cohere](Cohere)
-- [GitHub Models](GitHub)
 - [Google](Google)
 - [Mistral](Mistral)
 - [OpenAI](OpenAI)
