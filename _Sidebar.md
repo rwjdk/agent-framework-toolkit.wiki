@@ -18,6 +18,8 @@
 - [Cerebras](Cerebras)
 - [Cohere](Cohere)
 - [Google](Google)
+- [Groq](Groq)
+- [Microsoft Foundry](MicrosoftFoundry)
 - [Mistral](Mistral)
 - [OpenAI](OpenAI)
 - [OpenRouter](OpenRouter)

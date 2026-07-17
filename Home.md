@@ -21,6 +21,8 @@ It also includes `AIToolsFactory` helpers for turning classes into tools and for
 - [Cerebras](Cerebras)
 - [Cohere](Cohere)
 - [Google](Google)
+- [Groq](Groq)
+- [Microsoft Foundry](MicrosoftFoundry)
 - [Mistral](Mistral)
 - [OpenAI](OpenAI)
 - [OpenRouter](OpenRouter)
