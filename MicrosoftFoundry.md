@@ -3,6 +3,7 @@
 ## Features
 - AgentFactory (`MicrosoftFoundryAgentFactory`)
 - Declarative agent creation and management (`MicrosoftFoundryDeclarativeAgentFactory`)
+- Hosted agent deployment and connection (`MicrosoftFoundryHostedAgentFactory`)
 - AIToolsFactory integration (tools in `AgentOptions.Tools`)
 - ChatClient and Responses API support
 - Azure RBAC authentication
@@ -30,7 +31,7 @@ Declarative agents persist in the Microsoft Foundry project. Creating an agent w
 MicrosoftFoundryAgentFactory agentFactory = new("<projectEndpoint>", new AzureCliCredential());
 MicrosoftFoundryDeclarativeAgentFactory declarativeFactory = agentFactory.DeclarativeAgentFactory;
 
-MicrosoftFoundryAgent agent = declarativeFactory.CreateAgent(new DeclarativeAgentOptions
+MicrosoftFoundryAgent agent = declarativeFactory.CreateAgent(new DeclarativeAgentCreationOptions
 {
     Name = "my-agent",
     Model = "gpt-5-nano",
@@ -45,6 +46,62 @@ AgentResponse response = await agent.RunAsync("Hello World");
 ```
 
 The declarative factory can also retrieve agents and versions with `GetAgent`, `GetAgents`, and `GetAgentVersions`, or remove an agent with `DeleteAgent`.
+
+## Hosted agents
+
+Hosted agents run your .NET agent project in Microsoft Foundry managed hosting. The factory uploads the project source for a remote build and creates a persistent hosted agent version. Reusing an agent name deploys a new version.
+
+### Deploy from source
+
+```cs
+MicrosoftFoundryAgentFactory agentFactory = new(
+    "<projectEndpoint>",
+    new AzureCliCredential());
+
+MicrosoftFoundryHostedAgentFactory hostedFactory = agentFactory.HostedAgentFactory;
+
+MicrosoftFoundryAgent agent = hostedFactory.CreateAgent(new HostedAgentCreationOptions
+{
+    Name = "my-hosted-agent",
+    SourceDirectory = Path.GetFullPath("../MyHostedAgent"),
+    AssemblyName = "MyHostedAgent.dll",
+    DotNetRuntime = "dotnet_10",
+    Cpu = "0.5",
+    Memory = "1Gi"
+});
+
+AgentResponse response = await agent.RunAsync("Hello Foundry!");
+Console.WriteLine(response);
+```
+
+| Option | Description |
+| --- | --- |
+| `Name` | Unique hosted agent name. Reusing it deploys a new version. |
+| `SourceDirectory` | Directory containing the project and C# source files. |
+| `AssemblyName` | Output DLL used as the hosted process entry point. |
+| `DotNetRuntime` | Foundry runtime, for example `dotnet_10`. |
+| `Cpu` | CPU allocation: `"0.5"`, `"1"`, or `"2"`. |
+| `Memory` | Memory allocation: `"1Gi"`, `"2Gi"`, or `"4Gi"`. |
+
+The factory excludes `launchSettings.json`, `bin`, `obj`, `.git`, and `.vs` from the upload. `CreateAgent` waits for the deployment to become active and throws `InvalidOperationException` if deployment fails.
+
+### Connect to an existing deployment
+
+`GetAgent` connects to the deployed endpoint without uploading source or creating a new version:
+
+```cs
+MicrosoftFoundryAgentFactory agentFactory = new(
+    "<projectEndpoint>",
+    new AzureCliCredential());
+
+MicrosoftFoundryAgent agent =
+    agentFactory.HostedAgentFactory.GetAgent("my-hosted-agent");
+
+AgentResponse response = await agent.RunAsync("Hello again!");
+Console.WriteLine(response);
+```
+
+Both methods return `MicrosoftFoundryAgent`, which is compatible with Microsoft Agent Framework's `AIAgent` APIs.
 
 ## Connection options
 - `Endpoint` (required Microsoft Foundry project endpoint)
