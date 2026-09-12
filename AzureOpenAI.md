@@ -1,4 +1,4 @@
-[![NuGet](https://img.shields.io/badge/NuGet-blue?style=for-the-badge)](https://www.nuget.org/packages/AgentFrameworkToolkit.AzureOpenAI) [![README](https://img.shields.io/badge/-README-gray?style=for-the-badge)](https://github.com/rwjdk/AgentFrameworkToolkit/tree/main/src/AgentFrameworkToolkit.AzureOpenAI/README.md)
+[![NuGet](https://img.shields.io/badge/NuGet-blue?style=for-the-badge)](https://www.nuget.org/packages/AgentFrameworkToolkit.AzureOpenAI) [![README](https://img.shields.io/badge/-README-gray?style=for-the-badge)](https://github.com/rwjdk/agent-framework-toolkit/tree/main/src/AgentFrameworkToolkit.AzureOpenAI/README.md)
 
 ## Features
 - AgentFactory (`AzureOpenAIAgentFactory`)
@@ -9,6 +9,17 @@
 
 ## Package
 `dotnet add package AgentFrameworkToolkit.AzureOpenAI`
+
+## Breaking change in 1.21.0
+
+The `Azure.AI.OpenAI` dependency was replaced with the `OpenAI` NuGet package, following Microsoft's recommendation and ensuring compatibility with Microsoft Agent Framework 1.21.0.
+
+For most scenarios, no code changes are required. However, this changes the public API for consumers using:
+
+- `AzureOpenAIConnection.GetClient()`, which now returns `OpenAIClient`.
+- `AzureOpenAIConnection.AdditionalOpenAIClientOptions`, which now configures `OpenAIClientOptions`.
+
+These are the corresponding types from the unified `OpenAI` SDK.
 
 ## Quick start
 ```cs
@@ -41,7 +52,7 @@ Embedding<float> embedding = await generator.GenerateAsync("Hello");
 - `NetworkTimeout`
 - `DefaultClientType`
 - `AutoCorrectFoundryEndpoint` (optional, defaults to `true`)
-- `AdditionalAzureOpenAIClientOptions`
+- `AdditionalOpenAIClientOptions`
 
 ## Dependency injection
 ```cs
