@@ -5,6 +5,7 @@
 - AIToolsFactory integration (tools in `AgentOptions.Tools`)
 - EmbeddingFactory (`OpenAIEmbeddingFactory`)
 - BatchRunner (`OpenAIBatchRunner`)
+- DecisionFactory (`OpenAIDecisionFactory`)
 - OpenAI reasoning controls and `ClientType` (ChatClient or ResponsesApi)
 - `StoredOutputEnabled` for the OpenAI `store` setting
 - `ServiceTier` for OpenAI service tier selection
@@ -34,6 +35,24 @@ IEmbeddingGenerator<string, Embedding<float>> generator =
 Embedding<float> embedding = await generator.GenerateAsync("Hello");
 ```
 
+## Decisions
+
+```cs
+using AgentFrameworkToolkit.Decisions;
+
+IDecisionFactory decisionFactory = new OpenAIDecisionFactory(
+    "<apiKey>", OpenAIChatModels.Gpt6Luna);
+
+bool urgent = await decisionFactory.IsTrueAsync(new ProbabilityRequest
+{
+    Input = "The production website is unavailable.",
+    Question = "Does this need urgent attention?",
+    Threshold = 0.7
+});
+```
+
+OpenAI supports text and inline image decisions. See [DecisionFactories](DecisionFactories) for typed decisions, scores, probabilities, and shared provider usage.
+
 ## Connection options
 - `ApiKey` (required)
 - `Endpoint` (optional, use for OpenAI-compatible providers)
@@ -58,6 +77,7 @@ builder.Services.AddOpenAIAgentFactory(new OpenAIConnection
 });
 
 builder.Services.AddOpenAIEmbeddingFactory("<apiKey>");
+builder.Services.AddOpenAIDecisionFactory("<apiKey>", OpenAIChatModels.Gpt6Luna);
 ```
 
 ## Notes
@@ -65,3 +85,4 @@ builder.Services.AddOpenAIEmbeddingFactory("<apiKey>");
 - See [EmbeddingFactories](EmbeddingFactories) for more examples.
 - See [AIToolsFactory](AIToolsFactory) for tool creation and MCP support.
 - See [BatchRunners](BatchRunners) for OpenAI batch jobs.
+- See [DecisionFactories](DecisionFactories) for decision API examples.

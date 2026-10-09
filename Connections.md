@@ -3,7 +3,7 @@
 
 ## What are connections?
 
-[AgentFactories](AgentFactories) and [EmbeddingFactories](EmbeddingFactories) need credentials to authenticate against the underlying services. 
+[AgentFactories](AgentFactories), [EmbeddingFactories](EmbeddingFactories), and [DecisionFactories](DecisionFactories) need credentials to authenticate against the underlying services.
 
 Often, such credentials are a single `api-key` (or an `endpoint` + `api-key`) that can be given to a factory:
 

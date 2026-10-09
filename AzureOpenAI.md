@@ -5,6 +5,7 @@
 - AIToolsFactory integration (tools in `AgentOptions.Tools`)
 - EmbeddingFactory (`AzureOpenAIEmbeddingFactory`)
 - BatchRunner (`AzureOpenAIBatchRunner`)
+- DecisionFactory (`AzureOpenAIDecisionFactory`) for Microsoft-Decision-1
 - OpenAI-style reasoning settings and `ClientType` (ChatClient or ResponsesApi)
 
 ## Package
@@ -46,6 +47,24 @@ IEmbeddingGenerator<string, Embedding<float>> generator =
 Embedding<float> embedding = await generator.GenerateAsync("Hello");
 ```
 
+## Decisions (Microsoft-Decision-1)
+
+```cs
+using AgentFrameworkToolkit.Decisions;
+
+IDecisionFactory decisionFactory = new AzureOpenAIDecisionFactory(
+    "https://<resource>.services.ai.azure.com", "<apiKey>", "<decision-deployment-name>");
+
+bool urgent = await decisionFactory.IsTrueAsync(new ProbabilityRequest
+{
+    Input = "The production website is unavailable.",
+    Question = "Does this need urgent attention?",
+    Threshold = 0.7
+});
+```
+
+This factory uses Microsoft's dedicated decision API and supports API keys or RBAC. It accepts `AzureOpenAIConnection` for advanced connection options. Image requests and `SafetyIdentifier` are unsupported. See [DecisionFactories](DecisionFactories) for shared usage and an RBAC example.
+
 ## Connection options
 - `Endpoint` (required)
 - `ApiKey` or `Credentials` (TokenCredential) for RBAC
@@ -64,6 +83,7 @@ builder.Services.AddAzureOpenAIAgentFactory(new AzureOpenAIConnection
 });
 
 builder.Services.AddAzureOpenAIEmbeddingFactory("<endpoint>", "<apiKey>");
+builder.Services.AddAzureOpenAIDecisionFactory("<endpoint>", "<apiKey>", "<decision-deployment-name>");
 ```
 
 ## Notes
@@ -71,3 +91,4 @@ builder.Services.AddAzureOpenAIEmbeddingFactory("<endpoint>", "<apiKey>");
 - See [EmbeddingFactories](EmbeddingFactories) for additional embedding examples.
 - See [AIToolsFactory](AIToolsFactory) for tool creation and MCP support.
 - See [BatchRunners](BatchRunners) for Azure OpenAI batch jobs.
+- See [DecisionFactories](DecisionFactories) for decision API examples.
