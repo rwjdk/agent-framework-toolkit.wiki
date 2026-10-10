@@ -1,9 +1,10 @@
 > [!NOTE]
 > DecisionFactories are available for OpenAI, Jev, and Microsoft-Decision-1 through the Azure OpenAI package, starting with version 1.24.1.
+> Runtime-defined questions through the non-generic `CreateDecisionAsync` overload are available in version 1.24.2.
 >
 > The samples below use an `OpenAIDecisionFactory`. All three factories implement `IDecisionFactory` and use the same requests, question attributes, and results from `AgentFrameworkToolkit.Decisions`.
 
-DecisionFactories evaluate choices, probabilities, and ordered scores. Use a single-question method or define several questions on a result class.
+DecisionFactories evaluate choices, probabilities, and ordered scores. Use a single-question method, supply runtime-defined questions, or define several questions on a typed result class.
 
 ## Providers and packages
 
@@ -123,10 +124,137 @@ Score<Severity> severity = await decisionFactory.ScoreAsync<Severity>(new ScoreR
 | `ProbabilityAsync` | `Probability` with `Value`, `Threshold`, and `IsTrue` |
 | `ScoreAsync<TEnum>` | `Score<TEnum>` with the weighted level index, confidence, probabilities, and level descriptions |
 | `CreateDecisionAsync<T>` | Multiple typed answers and token usage |
+| `CreateDecisionAsync` | Runtime-defined answers retrieved by question ID, plus token usage (1.24.2+) |
 
 `Threshold` defaults to 0.5. Read `Probability.Value` for the raw probability or `Probability.IsTrue` for the threshold comparison. All operations accept a cancellation token.
 
-## Multiple questions and detailed results
+## Runtime-defined questions
+
+Use `DynamicDecisionRequest` when questions or choices come from configuration, a
+database, or application code without a result class or enums. Its `Questions`
+collection accepts the built-in `IQuestion` implementations: `ChoiceQuestion`,
+`ScoreQuestion`, and `ProbabilityQuestion`.
+
+```cs
+DynamicDecisionRequest request = new()
+{
+    Input = "My card was charged twice. Please refund the duplicate.",
+    Questions =
+    [
+        new ChoiceQuestion
+        {
+            Id = "department",
+            Question = "Which team should handle this?",
+            Choices =
+            [
+                new() { Id = "billing", Description = "Charges, payments, and refunds" },
+                new() { Id = "technical", Description = "Software defects and outages" }
+            ]
+        },
+        new ScoreQuestion
+        {
+            Id = "urgency",
+            Question = "How urgently should support respond?",
+            Levels = ["Routine", "Soon", "Immediately"]
+        },
+        new ProbabilityQuestion
+        {
+            Id = "refund_requested",
+            Question = "Does the customer request a refund?",
+            Threshold = 0.8
+        }
+    ]
+};
+
+DecisionResponse response = await decisionFactory.CreateDecisionAsync(request);
+
+ChoiceAnswer department = response.GetChoice("department");
+Console.WriteLine(department.Value.Id);
+Console.WriteLine(department.Value.Description);
+Console.WriteLine(department.Value.Probability);
+Console.WriteLine(department.Confidence);
+foreach (ChoiceOption option in department.Options)
+{
+    Console.WriteLine($"{option.Id}: {option.Description} — {option.Probability:P0}");
+}
+
+ScoreAnswer urgency = response.GetScore("URGENCY");
+Console.WriteLine(urgency.Value);
+Console.WriteLine(urgency.Confidence);
+foreach (ScoreLevel level in urgency.Levels)
+{
+    Console.WriteLine($"{level.Index}: {level.Description} — {level.Probability:P0}");
+}
+
+ProbabilityAnswer refund = response.GetProbability("refund_requested");
+Console.WriteLine(refund.Value);
+Console.WriteLine(refund.Threshold);
+Console.WriteLine(refund.IsTrue);
+
+Console.WriteLine(response.Model);
+Console.WriteLine(response.InputTokenCount);
+Console.WriteLine(response.OutputTokenCount);
+Console.WriteLine(response.TotalTokenCount);
+```
+
+The same request works with any of the three factories shown above.
+The response exposes answer accessors directly, without a `.Result` or `.Answers`
+property. There are no generic dynamic questions or answer accessors.
+
+| Accessor | Answer details |
+|---|---|
+| `GetChoice(id)` | `ChoiceAnswer.Value` is the selected `ChoiceOption`, with its string `Id`, `Description`, and `Probability`. `Confidence` and the immutable `Options` collection provide full details. |
+| `GetScore(id)` | `ScoreAnswer.Value` is the weighted zero-based level index. `Confidence` and the immutable, ordered `Levels` collection retain every level's `Index`, `Description`, and `Probability`. |
+| `GetProbability(id)` | `ProbabilityAnswer.Value` is the numeric probability. `Threshold` defaults to 0.5, and `IsTrue` checks `Value >= Threshold`. |
+
+Question IDs and lookups are case-insensitive: `GetScore("URGENCY")` retrieves
+the question declared as `"urgency"`. Duplicate question IDs, including IDs that
+differ only by case, are rejected before sending a provider request. IDs and
+instructions must be nonempty. Choices require at least two options with nonempty
+IDs and descriptions; option IDs must be unique ignoring case. Scores require
+at least two nonempty level descriptions; request order defines indices starting
+at zero. Jev's existing maximum of ten score levels still applies.
+
+Unknown question IDs throw `KeyNotFoundException`. Using the wrong accessor, such
+as `GetScore("department")`, throws `InvalidOperationException`. Custom
+implementations of `IQuestion` are rejected with `NotSupportedException`.
+Thresholds must be finite and between zero and one. Refused, incomplete, and
+invalid provider answers fail the entire operation.
+
+### Runtime-defined questions with images
+
+OpenAI also supports `DynamicDecisionImageRequest`, with required `Images` and
+`Questions`, optional text `Input`, and `ImageDetail`:
+
+```cs
+using Microsoft.Extensions.AI;
+
+DataContent image = new(await File.ReadAllBytesAsync("customer-photo.png"), "image/png");
+DecisionResponse imageResponse = await decisionFactory.CreateDecisionAsync(
+    new DynamicDecisionImageRequest
+    {
+        Images = [image],
+        Input = "Customer photo", // Optional.
+        ImageDetail = ImageDetail.High,
+        Questions =
+        [
+            new ProbabilityQuestion
+            {
+                Id = "damaged",
+                Question = "Is the product visibly damaged?",
+                Threshold = 0.7
+            }
+        ]
+    });
+
+Console.WriteLine(imageResponse.GetProbability("damaged").IsTrue);
+```
+
+Use an `OpenAIDecisionFactory` for this sample. At most 128 nonempty inline images
+with image MIME types are supported. Jev and Azure OpenAI / Microsoft-Decision-1
+continue to throw `NotSupportedException` for image requests.
+
+## Multiple questions and typed results
 
 Define a result class with question attributes and public setters. Use `Choice<TEnum>` to retain confidence and the full choice distribution.
 
@@ -192,11 +320,11 @@ Enum numeric order defines zero-based score levels; the score is a weighted leve
 | `SafetyIdentifier` | Supported | Unsupported | Unsupported |
 | Score levels | At least two | 2–10 | At least two; toolkit imposes no additional maximum |
 
-Use `DecisionImageRequest`, `ChoiceImageRequest`, `ProbabilityImageRequest`, or `ScoreImageRequest` for OpenAI image evidence. These requests accept `Images`, optional text `Input`, and `ImageDetail`. Jev and Microsoft-Decision-1 throw `NotSupportedException` for image requests or a supplied `SafetyIdentifier`.
+Use `DynamicDecisionImageRequest`, `DecisionImageRequest`, `ChoiceImageRequest`, `ProbabilityImageRequest`, or `ScoreImageRequest` for OpenAI image evidence. These requests accept `Images`, optional text `Input`, and `ImageDetail`. Jev and Microsoft-Decision-1 throw `NotSupportedException` for image requests or a supplied `SafetyIdentifier`.
 
 ## Errors and HTTP details
 
-Refusals throw `DecisionRefusalException`, whose `QuestionName` identifies the refused question. Missing or invalid answers throw; a partial typed result is never returned.
+Refusals throw `DecisionRefusalException`, whose `QuestionName` identifies the refused question. Missing or invalid answers throw; partial results are never returned for either typed or dynamic decisions.
 
 Set `RawHttpCallDetails` on a request to inspect its URL and request/response bodies:
 
@@ -219,3 +347,10 @@ Connection settings are retained when the factory is constructed; later changes 
 ## Migration in 1.24.1
 
 Replace `AgentFrameworkToolkit.OpenAI.Decisions` with `AgentFrameworkToolkit.Decisions`, and rename `OpenAIDecisionResponse<T>` to `DecisionResponse<T>`. Shared request and attributed result classes can then be used with all three providers.
+
+## Custom implementations in 1.24.2
+
+Custom classes implementing `IDecisionFactory` directly must implement the two
+new non-generic `CreateDecisionAsync` overloads for `DynamicDecisionRequest` and
+`DynamicDecisionImageRequest`. The three built-in factories implement them.
+Existing typed requests, result types, and calls to built-in factories are unchanged.

@@ -51,7 +51,14 @@ bool urgent = await decisionFactory.IsTrueAsync(new ProbabilityRequest
 });
 ```
 
-OpenAI supports text and inline image decisions. See [DecisionFactories](DecisionFactories) for typed decisions, scores, probabilities, and shared provider usage.
+OpenAI supports text and inline image decisions. Version 1.24.2 adds runtime-defined
+questions using `DynamicDecisionRequest` and `DynamicDecisionImageRequest`.
+Retrieve full answers directly through `GetChoice(id)`, `GetScore(id)`, and
+`GetProbability(id)` on the non-generic `DecisionResponse`.
+See [runtime-defined questions](DecisionFactories#runtime-defined-questions) for
+the full text example and [image questions](DecisionFactories#runtime-defined-questions-with-images)
+for an inline image example. [DecisionFactories](DecisionFactories) also covers
+typed decisions, scores, probabilities, and shared provider usage.
 
 ## Connection options
 - `ApiKey` (required)

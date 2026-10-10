@@ -3,7 +3,7 @@
 ## Features
 
 - DecisionFactory (`JevDecisionFactory`)
-- Shared `IDecisionFactory` contract for choices, probabilities, scores, and typed decisions
+- Shared `IDecisionFactory` contract for choices, probabilities, scores, and typed or runtime-defined decisions
 - Confidence, probability distributions, score descriptions, and token usage
 
 ## Package
@@ -27,6 +27,45 @@ bool damaged = await decisionFactory.IsTrueAsync(new ProbabilityRequest
 ```
 
 Supply the model explicitly; there is no default model.
+
+## Runtime-defined questions (1.24.2+)
+
+```cs
+DecisionResponse response = await decisionFactory.CreateDecisionAsync(
+    new DynamicDecisionRequest
+    {
+        Input = "The screen arrived shattered.",
+        Questions =
+        [
+            new ChoiceQuestion
+            {
+                Id = "department",
+                Question = "Which department should handle this?",
+                Choices =
+                [
+                    new() { Id = "returns", Description = "Damaged products and replacements" },
+                    new() { Id = "billing", Description = "Charges and payments" }
+                ]
+            },
+            new ProbabilityQuestion
+            {
+                Id = "damaged",
+                Question = "Is the product damaged?",
+                Threshold = 0.7
+            }
+        ]
+    });
+
+ChoiceAnswer department = response.GetChoice("department");
+Console.WriteLine(department.Value.Id);
+Console.WriteLine(department.Value.Probability);
+Console.WriteLine(response.GetProbability("DAMAGED").IsTrue);
+Console.WriteLine(response.TotalTokenCount);
+```
+
+Question IDs and answer lookup are case-insensitive. See
+[runtime-defined questions](DecisionFactories#runtime-defined-questions) for
+score questions, full answer details, and validation rules.
 
 ## Connection options
 
@@ -53,5 +92,5 @@ This registers `JevDecisionFactory` and `IDecisionFactory` as the same singleton
 ## Notes
 
 - Jev supports text decisions. Image requests and `SafetyIdentifier` are unsupported.
-- Score questions require 2–10 enum levels.
+- Score questions require 2–10 levels, whether supplied by an enum or a dynamic question.
 - See [DecisionFactories](DecisionFactories) for shared requests, question attributes, result types, and examples.

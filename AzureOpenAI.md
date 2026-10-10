@@ -65,6 +65,43 @@ bool urgent = await decisionFactory.IsTrueAsync(new ProbabilityRequest
 
 This factory uses Microsoft's dedicated decision API and supports API keys or RBAC. It accepts `AzureOpenAIConnection` for advanced connection options. Image requests and `SafetyIdentifier` are unsupported. See [DecisionFactories](DecisionFactories) for shared usage and an RBAC example.
 
+### Runtime-defined questions (1.24.2+)
+
+Supply named questions without a result class or enums:
+
+```cs
+DecisionResponse response = await decisionFactory.CreateDecisionAsync(
+    new DynamicDecisionRequest
+    {
+        Input = "The production website is unavailable.",
+        Questions =
+        [
+            new ScoreQuestion
+            {
+                Id = "impact",
+                Question = "How severe is the impact?",
+                Levels = ["Minor", "Degraded", "Unavailable"]
+            },
+            new ProbabilityQuestion
+            {
+                Id = "urgent",
+                Question = "Does this need urgent attention?",
+                Threshold = 0.7
+            }
+        ]
+    });
+
+ScoreAnswer impact = response.GetScore("impact");
+Console.WriteLine(impact.Value);
+Console.WriteLine(response.GetProbability("URGENT").IsTrue);
+Console.WriteLine(response.TotalTokenCount);
+```
+
+IDs and answer lookup are case-insensitive. See
+[runtime-defined questions](DecisionFactories#runtime-defined-questions) for
+choices, detailed option and level probabilities, and validation rules.
+Microsoft-Decision-1 remains text-only, including for dynamic requests.
+
 ## Connection options
 - `Endpoint` (required)
 - `ApiKey` or `Credentials` (TokenCredential) for RBAC
