@@ -73,7 +73,7 @@ In all AgentFactories, `Model` is mandatory; in `AnthropicAgentFactory`, the pro
 
 | Property | Notes
 |---|---|
-| `Model`| - In `AzureOpenAI`, you technically provide the 'DeploymentName' from https://ai.azure.com and not the `Model` name<br/>- Several of the Providers have a 'const' collection of Model-name, example [`OpenAIChatModels`](https://github.com/rwjdk/AgentFrameworkToolkit/blob/main/src/AgentFrameworkToolkit.OpenAI/OpenAIChatModels.cs)
+| `Model`| - In `AzureOpenAI`, you technically provide the 'DeploymentName' from https://ai.azure.com and not the `Model` name<br/>- Several of the Providers have a 'const' collection of Model-name, example [`OpenAIChatModels`](https://github.com/rwjdk/agent-framework-toolkit/blob/main/src/AgentFrameworkToolkit.OpenAI/OpenAIChatModels.cs)
 | `MaxOutputTokens` | Only Anthropic has this requirement, and the rest can optionally set this.
 
 #### Common Options
